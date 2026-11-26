@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# Generated scan reports
+reports/*.txt
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store

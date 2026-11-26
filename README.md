@@ -1,0 +1,98 @@
+
+# 🛡️ NetSentinel
+
+### Network Reconnaissance Assistant
+
+NetSentinel is a Python-based network reconnaissance tool
+that uses Nmap to perform basic network scanning and
+service discovery.
+
+Built for learning network security, Python automation,
+and authorized cybersecurity assessments.
+
+---
+
+## 🚀 Features
+
+- Professional terminal interface
+- Authorization confirmation
+- IP address validation
+- Quick network scanning
+- Service and version detection
+- Custom port scanning
+- Nmap integration using Python subprocess
+
+## 🛠️ Technologies Used
+
+- Python 3
+- Nmap
+- Kali Linux
+- Git & GitHub
+
+## 📁 Project Structure
+
+NetSentinel/
+│
+├── src/
+│   └── netsentinel.py
+│
+├── reports/
+├── screenshots/
+├── README.md
+├── requirements.txt
+└── .gitignore
+
+## ⚙️ Installation
+
+### 1. Clone the repository
+
+git clone YOUR_REPOSITORY_URL
+
+### 2. Enter the project directory
+
+cd NetSentinel
+
+### 3. Install Nmap
+
+sudo apt update
+sudo apt install nmap -y
+
+### 4. Run NetSentinel
+
+python3 src/netsentinel.py
+
+## 💻 Usage
+
+1. Launch NetSentinel.
+2. Confirm authorization.
+3. Enter the target IP address.
+4. Select a scan option.
+5. Review the scan results.
+
+### Available Scan Options
+
+| Option | Description |
+|--------|-------------|
+| Quick Scan | Scans Nmap's commonly used ports |
+| Service Detection | Identifies services and versions |
+| Custom Port Scan | Scans user-selected ports |
+
+## 🔒 Disclaimer
+
+NetSentinel is intended for educational purposes
+and authorized security assessments only.
+
+Only scan systems you own or have explicit permission
+to assess.
+
+The developer is not responsible for misuse of this tool.
+
+## 👨‍💻 Author
+
+Developed as a personal cybersecurity project.
+
+## 📌 Project Status
+
+Version: 1.0
+
+Status: Under Development
