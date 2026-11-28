@@ -18,6 +18,7 @@ from rich.prompt import Prompt, Confirm
 
 from src.validator import validate_target, validate_ports
 from src.reporter import save_report
+from src.scanner import execute_scan
 
 # =====================================================
 # CONFIGURATION
@@ -100,6 +101,69 @@ def authorization():
 # SCAN ENGINE
 # =====================================================
 
+def run_scan(target, scan_type):
+
+    ports = None
+
+    if scan_type == "3":
+
+        ports = Prompt.ask(
+            "Enter ports (example: 22,80,443)"
+        ).strip()
+
+    try:
+
+        scan_result = execute_scan(
+            target,
+            scan_type,
+            ports
+        )
+
+    except Exception as error:
+
+        console.print(f"[bold red][!] Unexpected error: {error}[/bold red]")
+        return
+
+    if not scan_result["success"]:
+
+        console.print(
+            f"\n[bold red][!] Scan failed: "
+            f"{scan_result['error']}[/bold red]"
+        )
+
+        return
+
+    scan_name = scan_result["scan_name"]
+    scan_output = scan_result["output"]
+
+    console.print(
+        Panel(
+            scan_output or "No output returned.",
+            title=f"{scan_name} Results",
+            border_style="green"
+        )
+    )
+
+    console.print(
+        "[bold green][+] Scan completed![/bold green]"
+    )
+
+    if Confirm.ask("\nSave scan report?", default=True):
+
+        report_path = save_report(
+            target,
+            scan_name,
+            scan_output,
+            "Completed"
+        )
+
+        if report_path:
+
+            console.print(
+                f"[bold green][+] Report saved: {report_path}[/bold green]"
+            )
+
+'''
 def run_scan(target, scan_type):
 
     console.print(
@@ -206,23 +270,7 @@ def run_scan(target, scan_type):
         else:
 
             console.print(
-                "[bold red][!] Nmap encountered an error.[/bold red]"
-            )
-
-            console.print(result.stderr or result.stdout)
-
-    except subprocess.TimeoutExpired:
-
-        console.print(
-            "[bold red][!] Scan timed out after 300 seconds.[/bold red]"
-        )
-
-    except FileNotFoundError:
-
-        console.print(
-            "[bold red][!] Nmap is not installed.[/bold red]"
-        )
-
+                "[bold red][!] Nmap encou'''
 
 # =====================================================
 # SCAN MENU
