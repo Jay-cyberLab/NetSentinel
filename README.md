@@ -81,6 +81,23 @@ python3 -m src.netsentinel
 | Service Detection | Identifies services and versions |
 | Custom Port Scan | Scans user-selected ports |
 
+
+## 🏗️ Project Architecture
+
+NetSentinel follows a modular Python architecture
+to keep different responsibilities separated.
+
+| Module | Responsibility |
+|---|---|
+| netsentinel.py | Main application entry point |
+| interface.py | Terminal UI and user interaction |
+| scanner.py | Nmap command execution |
+| validator.py | IP and port validation |
+| reporter.py | Scan report generation |
+
+This structure improves code readability,
+maintainability, and future development.
+
 ## 🔒 Disclaimer
 
 NetSentinel is intended for educational purposes
