@@ -30,11 +30,15 @@ and authorized cybersecurity assessments.
 - Git & GitHub
 
 ## 📁 Project Structure
-
 NetSentinel/
 │
 ├── src/
-│   └── netsentinel.py
+│   ├── __init__.py
+│   ├── netsentinel.py
+│   ├── scanner.py
+│   ├── validator.py
+│   ├── reporter.py
+│   └── interface.py
 │
 ├── reports/
 ├── screenshots/
@@ -59,7 +63,7 @@ sudo apt install nmap -y
 
 ### 4. Run NetSentinel
 
-python3 src/netsentinel.py
+python3 -m src.netsentinel
 
 ## 💻 Usage
 

@@ -16,6 +16,8 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.prompt import Prompt, Confirm
 
+from src.validator import validate_target, validate_ports
+from src.reporter import save_report
 
 # =====================================================
 # CONFIGURATION
@@ -92,110 +94,6 @@ def authorization():
     )
 
     return False
-
-
-# =====================================================
-# TARGET VALIDATION
-# =====================================================
-
-def validate_target(target):
-
-    try:
-
-        ipaddress.ip_address(target)
-        return True
-
-    except ValueError:
-
-        console.print(
-            "[bold red][!] Invalid IP address.[/bold red]"
-        )
-
-        return False
-
-
-# =====================================================
-# PORT VALIDATION
-# =====================================================
-
-def validate_ports(ports):
-
-    try:
-
-        port_list = ports.split(",")
-
-        if not port_list:
-            return False
-
-        for port in port_list:
-
-            port_number = int(port.strip())
-
-            if not 1 <= port_number <= 65535:
-                return False
-
-        return True
-
-    except ValueError:
-
-        return False
-
-
-# =====================================================
-# REPORT GENERATOR
-# =====================================================
-
-def save_report(target, scan_name, scan_output, status):
-
-    project_dir = Path(__file__).resolve().parent.parent
-
-    report_dir = project_dir / "reports"
-
-    report_dir.mkdir(parents=True, exist_ok=True)
-
-    timestamp = datetime.now().strftime(
-        "%Y-%m-%d_%H-%M-%S"
-    )
-
-    filename = f"netsentinel_{timestamp}.txt"
-
-    report_path = report_dir / filename
-
-    report_content = f"""
-=======================================================
-                 NETSENTINEL v{VERSION}
-             Network Reconnaissance Report
-=======================================================
-
-Target          : {target}
-Scan Type       : {scan_name}
-Date and Time   : {timestamp}
-Scan Status     : {status}
-
-------------------- SCAN RESULTS ----------------------
-
-{scan_output}
-
-=======================================================
-             End of NetSentinel Report
-=======================================================
-"""
-
-    try:
-
-        with report_path.open("w", encoding="utf-8") as file:
-
-            file.write(report_content)
-
-        console.print(
-            f"\n[bold green][+] Report saved:[/bold green] {report_path}"
-        )
-
-    except OSError as error:
-
-        console.print(
-            f"[bold red][!] Report saving failed: {error}[/bold red]"
-        )
 
 
 # =====================================================
@@ -294,12 +192,16 @@ def run_scan(target, scan_type):
 
             if Confirm.ask("\nSave scan report?", default=True):
 
-                save_report(
-                    target,
-                    scan_name,
-                    scan_output,
-                    "Completed"
-                )
+                report_path = save_report(
+                        target,
+                        scan_name,
+                        scan_output,
+                        "completed"
+                    )
+                if report_path:
+                    console.print(
+                            f"\n[bold green][+] Report saved: {report_path}[/bold green]"
+                        )
 
         else:
 
