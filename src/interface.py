@@ -118,6 +118,21 @@ def scan_menu():
         choices=["1", "2", "3", "4"]
     )
 
+def confirm_target(target, resolved_ip):
+    console.print(
+            Panel(
+                f"[bold]Original target:[/bold] {target}\n"
+                f"[bold]Resolved IP:[/bold] {resolved_ip}",
+                title = "Target Confirmation",
+                border_style = "cyan"
+            )
+        )
+
+    return Confirm.ask(
+            "[bold yellow]Do you want to scan this target?[/bold yellow]",
+            default = False
+        )
+
 
 def get_ports():
 

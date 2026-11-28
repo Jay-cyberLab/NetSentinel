@@ -1,42 +1,39 @@
+
 from datetime import datetime
 from pathlib import Path
 
-def save_report(target, scan_name, scan_output, status):
 
-    # Locate project root
+def save_report(original_target, resolved_ip, scan_name, scan_output, status):
     project_dir = Path(__file__).resolve().parent.parent
-
-    # Create reports directory
     report_dir = project_dir / "reports"
+
     report_dir.mkdir(parents=True, exist_ok=True)
 
-    # Generate timestamp
-    timestamp = datetime.now().strftime(
-            "%Y-%m-%d_%H-%M-%s"
-        )
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
     filename = f"netsentinel_{timestamp}.txt"
-
     report_path = report_dir / filename
-      # Prepare report
+
     report_content = f"""
-=======================================================
-                 NETSENTINEL v1.0
-             Network Reconnaissance Report
-=======================================================
+========================================
+           NETSENTINEL REPORT
+========================================
 
-Target          : {target}
+Original Target : {original_target}
+Resolved IP     : {resolved_ip}
 Scan Type       : {scan_name}
-Date and Time   : {timestamp}
-Scan Status     : {status}
+Timestamp       : {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
+Status          : {status}
 
-------------------- SCAN RESULTS ----------------------
+========================================
+              SCAN RESULTS
+========================================
 
 {scan_output}
 
-=======================================================
-             End of NetSentinel Report
-=======================================================
+========================================
+             END OF REPORT
+========================================
 """
 
     try:
@@ -46,8 +43,5 @@ Scan Status     : {status}
         return report_path
 
     except OSError as error:
-
-        print(f"[!] Report saving failed : {error}")
-
+        print(f"[!] Report saving failed: {error}")
         return None
-

@@ -10,15 +10,17 @@ from src.interface import (
     show_scan_results,
     ask_save_report,
     show_report_saved,
-    show_scanning_status
+    show_scanning_status,
+    confirm_target
 )
 
 from src.scanner import execute_scan
 from src.validator import validate_target
+from src.resolver import resolve_target
 from src.reporter import save_report
 
 
-def run_scan(target, scan_type):
+def run_scan(original_target,target, scan_type):
     ports = None
 
     if scan_type == "3":
@@ -41,6 +43,7 @@ def run_scan(target, scan_type):
 
     if ask_save_report():
         report_path = save_report(
+            original_target,
             target,
             scan_name,
             scan_output,
@@ -59,19 +62,34 @@ def main():
     if not authorization():
         return
 
-    target = get_target()
+    original_target = get_target()
 
-    if not validate_target(target):
-        show_error("Invalid IP address.")
+    if not validate_target(original_target):
+        show_error("Invalid IP address or hostname.")
         return
 
-    show_message(f"[+] Target accepted: {target}")
+    resolved_ip = resolve_target(original_target)
+
+    if not resolved_ip:
+        show_error(
+            "Unable to resolve target. Check the hostname or DNS connection."
+        )
+        return
+
+    show_message(f"[+] Original target: {original_target}")
+    show_message(f"[+] Resolved IP: {resolved_ip}")
+
+    if not confirm_target(original_target, resolved_ip):
+        show_message("[!] Scan cancelled by user.")
+        return
+
+    target = resolved_ip
 
     while True:
         choice = scan_menu()
 
         if choice in ["1", "2", "3"]:
-            run_scan(target, choice)
+            run_scan(original_target, target, choice)
 
         elif choice == "4":
             show_message("[+] NetSentinel shutting down.")
