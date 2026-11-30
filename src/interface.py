@@ -16,7 +16,7 @@ def banner():
     ███╗   ██╗███████╗████████╗
     ████╗  ██║██╔════╝╚══██╔══╝
     ██╔██╗ ██║█████╗     ██║
-    ██║╚██╗██║╚███╗     ██║
+    ██║╚██╗██║███╗       ██║
     ██║ ╚████║███████╗   ██║
     ╚═╝  ╚═══╝╚════╝    ╚═╝
 
@@ -78,45 +78,31 @@ def get_target():
 def scan_menu():
 
     table = Table(
-        title="NETSENTINEL SCAN MENU",
-        border_style="cyan",
-        show_header=True
-    )
+            title = "Netsentinel - Scanning Options",
+            border_style = "cyan"
+        )
 
-    table.add_column("Option", style="bold green")
-    table.add_column("Scan Type", style="white")
-    table.add_column("Description", style="dim")
+    table.add_column("Option", style="bold yellow", justify="center")
+    table.add_column("Scan Type", style="green")
+    table.add_column("Description", style="white")
 
-    table.add_row(
-        "1",
-        "Quick Scan",
-        "Scan commonly used ports"
-    )
-
-    table.add_row(
-        "2",
-        "Service Detection",
-        "Identify services and versions"
-    )
-
-    table.add_row(
-        "3",
-        "Custom Port Scan",
-        "Scan selected ports"
-    )
-
-    table.add_row(
-        "4",
-        "Exit",
-        "Close NetSentinel"
-    )
+    table.add_row("1", "Quick Scan", "Fast scan pf common ports")
+    table.add_row("2", "Service Detection", "Detect servies and versions")
+    table.add_row("3", "Custom Ports scan", "Scan specified ports")
+    table.add_row("4", "TCP connect Scan", "Complete TCP connection scan")
+    table.add_row("5", "SYN Scan", "SYN-based port scanning")
+    table.add_row("6", "Aggressive Detection", "OS, versions, script, traceroute")
+    table.add_row("7", "All TCP Ports Scan", "Scan TCP ports 1-65535")
+    table.add_row("8", "Exit", "Close NetSentinel")
 
     console.print(table)
-
-    return Prompt.ask(
-        "\n[bold cyan]Select an option[/bold cyan]",
-        choices=["1", "2", "3", "4"]
-    )
+    
+    choice = Prompt.ask(
+            "[bold cyan]Select scanning option[/bold cyan]",
+            choices = ["1","2","3","4","5","6","7","8"],
+            default = "1"
+        )
+    return choice
 
 def confirm_target(target, resolved_ip):
     console.print(

@@ -88,10 +88,10 @@ def main():
     while True:
         choice = scan_menu()
 
-        if choice in ["1", "2", "3"]:
+        if choice in ["1", "2", "3","4","5","6","7"]:
             run_scan(original_target, target, choice)
 
-        elif choice == "4":
+        elif choice == "8":
             show_message("[+] NetSentinel shutting down.")
             break
 
